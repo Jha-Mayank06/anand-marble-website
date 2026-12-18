@@ -1855,11 +1855,12 @@
 
       /* ---------- film ---------- */
       const FILES = 305,
-        STEP = mobile ? 2 : 1,
+        STEP = mobile ? 3 : 1,
         N = Math.ceil(FILES / STEP),
         cv = $("cv"),
         ctx = cv.getContext("2d"),
-        frames = new Array(N);
+        frames = new Array(N),
+        bmp = new Array(N); /* phones: pre-cropped, pre-scaled, pre-decoded copies, so each frame is a plain blit */
       let loaded = 0,
         target = 0,
         cur = 0,
@@ -1872,6 +1873,7 @@
           im.decoding = "async";
           im.onload = () => {
             frames[i] = im;
+            mk(i);
             loaded++;
             $("load").textContent =
               `Loading film ${Math.round((loaded / N) * 100)}%`;
@@ -1883,6 +1885,28 @@
           im.src = src(i);
         });
       }
+      function mk(i) {
+        if (!mobile || !frames[i] || !window.createImageBitmap || !cv.width) return;
+        const im = frames[i],
+          W = cv.width,
+          H = cv.height,
+          sc = Math.max(W / im.width, H / im.height),
+          sw = W / sc,
+          sh = H / sc,
+          gen = mk.gen;
+        createImageBitmap(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, {
+          resizeWidth: W,
+          resizeHeight: H,
+          resizeQuality: "medium",
+        })
+          .then((b) => {
+            if (gen !== mk.gen) return b.close();
+            if (bmp[i]) bmp[i].close();
+            bmp[i] = b;
+          })
+          .catch(() => {});
+      }
+      mk.gen = 0;
       async function loadAll() {
         const order = [];
         for (let s of [16, 8, 4, 2, 1])
@@ -1902,9 +1926,15 @@
         ]);
       }
       function size() {
-        const d = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+        const d = Math.min(devicePixelRatio || 1, mobile ? 1 : 1.5);
         cv.width = cv.clientWidth * d;
         cv.height = cv.clientHeight * d;
+        if (mobile) {
+          mk.gen++;
+          bmp.forEach((b) => b && b.close());
+          bmp.fill(undefined);
+          frames.forEach((_, k) => mk(k));
+        }
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = mobile ? "low" : "high";
         lastDrawn = -1;
@@ -1927,17 +1957,18 @@
         if (key === lastDrawn && !force) return;
         const W = cv.width,
           H = cv.height;
-        const put = (im) => {
+        const put = (im, k) => {
+          if (bmp[k]) return ctx.drawImage(bmp[k], 0, 0, W, H);
           const s = Math.max(W / im.width, H / im.height),
             w = im.width * s,
             h = im.height * s;
           ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
         };
         ctx.globalAlpha = 1;
-        put(frames[i]);
+        put(frames[i], i);
         if (j !== i && t > 0.06) {
           ctx.globalAlpha = t;
-          put(frames[j]);
+          put(frames[j], j);
           ctx.globalAlpha = 1;
         }
         lastDrawn = key;
@@ -1987,7 +2018,11 @@
         cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * (mobile ? 14 : 7)));
         if (Math.abs(target - cur) < 0.05) cur = target;
         draw(cur);
-        $("bar").style.width = p * 100 + "%";
+        const bw = Math.round(p * 1000);
+        if (bw !== tick.bw) {
+          tick.bw = bw;
+          $("bar").style.width = bw / 10 + "%";
+        }
         $("cue").style.opacity = p > 0.02 ? 0 : 0.75;
         chs.forEach((c, i) => {
           const on = p >= +c.dataset.a && p < +c.dataset.b;
