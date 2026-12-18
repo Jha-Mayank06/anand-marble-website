@@ -1908,16 +1908,29 @@
         return -1;
       }
       function draw(f, force) {
-        const i = nearest(Math.round(f));
-        if (i < 0 || (i === lastDrawn && !force)) return;
-        const im = frames[i],
-          W = cv.width,
-          H = cv.height,
-          s = Math.max(W / im.width, H / im.height),
-          w = im.width * s,
-          h = im.height * s;
-        ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
-        lastDrawn = i;
+        const a = Math.floor(f),
+          t = f - a,
+          i = nearest(a),
+          j = nearest(Math.min(N - 1, a + 1));
+        if (i < 0) return;
+        const key = i + "|" + j + "|" + Math.round(t * 16);
+        if (key === lastDrawn && !force) return;
+        const W = cv.width,
+          H = cv.height;
+        const put = (im) => {
+          const s = Math.max(W / im.width, H / im.height),
+            w = im.width * s,
+            h = im.height * s;
+          ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+        };
+        ctx.globalAlpha = 1;
+        put(frames[i]);
+        if (j !== i && t > 0.06) {
+          ctx.globalAlpha = t;
+          put(frames[j]);
+          ctx.globalAlpha = 1;
+        }
+        lastDrawn = key;
       }
       const film = $("film"),
         chs = [...document.querySelectorAll(".ch")],
