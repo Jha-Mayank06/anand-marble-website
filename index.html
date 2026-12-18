@@ -166,8 +166,7 @@
     }
 
     nav.solid {
-      background: rgba(7, 9, 13, 0.82);
-      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 13, 0.94);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
@@ -1791,7 +1790,7 @@
     {
       const $ = (id) => document.getElementById(id);
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const lenis = window.Lenis && !reduce ? new Lenis({ lerp: 0.075 }) : null;
+      const lenis = window.Lenis && !reduce ? new Lenis({ lerp: 0.1 }) : null;
 
       /* ---------- data ---------- */
       const COLS = [
@@ -1896,7 +1895,7 @@
         cv.width = cv.clientWidth * d;
         cv.height = cv.clientHeight * d;
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
+        ctx.imageSmoothingQuality = "low";
         lastDrawn = -1;
         draw(cur, true);
       }
@@ -1974,7 +1973,7 @@
         tick.t = time;
         const p = filmProgress();
         target = p * (N - 1);
-        cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 7));
+        cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 14));
         if (Math.abs(target - cur) < 0.05) cur = target;
         draw(cur);
         $("bar").style.width = p * 100 + "%";
