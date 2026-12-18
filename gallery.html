@@ -1,0 +1,3153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery — Anand Marble, Darbhanga</title>
+  <meta name="description"
+    content="Explore the complete Anand Marble photo gallery in 3D — tiles, marble slabs, bath suites, lighting, home décor, plants, and showrooms across Darbhanga, Jhanjharpur, and Supaul." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f7f7f5, #0d1117);
+      --ink: light-dark(#101826, #eef1f6);
+      --soft: light-dark(#5b6576, #9aa4b4);
+      --line: light-dark(#dfe2e8, #273041);
+      --card: light-dark(#ffffff, #151c27);
+      --navy: #0d3b8c;
+      --navy2: light-dark(#0d3b8c, #7fa6ee);
+      --red: #e0262f;
+      --night: #07090d;
+      --disp: "Poppins", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 Poppins, system-ui, sans-serif;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--disp);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5.4vw, 62px);
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 48px);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    .kick {
+      color: var(--red);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Fixed navigation (matches index.html & about.html) */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px clamp(16px, 4vw, 40px);
+      color: #fff;
+      background: rgba(7, 9, 13, 0.84);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 44px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .brand b {
+      font-family: var(--disp);
+      font-weight: 600;
+      font-size: 21px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.7;
+      margin-top: -4px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      opacity: 0.82;
+    }
+
+    nav ul a:hover,
+    nav ul a.on {
+      opacity: 1;
+      color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .brand span {
+        display: none;
+      }
+
+      nav ul {
+        gap: 16px;
+        font-size: 13px;
+      }
+    }
+
+    /* 3D InfiniteMenu Sphere Hero (React Bits WebGL2 port) */
+    #hero {
+      position: relative;
+      height: clamp(500px, calc(100svh - 112px), 780px);
+      background-color: #020203;
+      background-image:
+        radial-gradient(ellipse 68% 45% at 50% 0%, rgba(255, 255, 255, 0.085) 0%, transparent 65%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 34%, transparent 52%),
+        radial-gradient(circle at 50% 50%, #0d0e12 0%, #020203 72%);
+      color: #fff;
+      overflow: hidden;
+      padding-top: 66px;
+    }
+
+    @media (max-width: 640px) {
+      #hero {
+        height: clamp(460px, calc(100svh - 112px), 760px);
+        padding-top: 62px;
+      }
+    }
+
+    .infinite-menu {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      outline: none;
+      container-type: inline-size;
+      color: var(--infinite-menu-text, #ffffff);
+      -webkit-tap-highlight-color: transparent;
+      --infinite-menu-text: #ffffff;
+      --infinite-menu-accent: #e0262f;
+      --infinite-menu-on-accent: #ffffff;
+      --infinite-menu-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .infinite-menu:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--infinite-menu-text);
+    }
+
+    .infinite-menu__canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .infinite-menu__canvas:active {
+      cursor: grabbing;
+    }
+
+    .infinite-menu__fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      perspective: 1100px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .infinite-menu__fallback:active {
+      cursor: grabbing;
+    }
+
+    .im-css-world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .im-css-tile {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 132px;
+      height: 132px;
+      margin: -66px 0 0 -66px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141822;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      will-change: transform, opacity, filter;
+      transition: filter 0.45s ease, opacity 0.45s ease, box-shadow 0.35s ease;
+    }
+
+    .im-css-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .im-css-tile.is-front {
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .infinite-menu__info {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Non-blocking sphere atlas loader */
+    .im-loader {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .im-loader.done {
+      opacity: 0;
+    }
+
+    .im-loader svg {
+      width: 56px;
+      height: 56px;
+      transform: rotate(-90deg);
+    }
+
+    .im-loader circle {
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .im-loader .track {
+      stroke: rgba(255, 255, 255, 0.14);
+    }
+
+    .im-loader .prog {
+      stroke: var(--red);
+      stroke-linecap: round;
+      stroke-dasharray: 138.2;
+      stroke-dashoffset: 138.2;
+      transition: stroke-dashoffset 0.2s ease;
+    }
+
+    .im-loader span {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .infinite-menu__title,
+    .infinite-menu__description,
+    .infinite-menu__action {
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .infinite-menu__title {
+      position: absolute;
+      top: 50%;
+      right: calc(50% + var(--infinite-menu-tile, 160px) + 28px);
+      max-width: calc(50% - var(--infinite-menu-tile, 160px) - 48px);
+      margin: 0;
+      font-family: var(--disp);
+      font-size: clamp(1.25rem, calc((50cqw - var(--infinite-menu-tile, 160px)) * 0.19), 3.1rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      text-align: right;
+      text-shadow: var(--infinite-menu-shadow);
+      transform: translateY(-50%);
+      text-wrap: balance;
+    }
+
+    .infinite-menu__description {
+      position: absolute;
+      top: 50%;
+      left: calc(50% + var(--infinite-menu-tile, 160px) + 28px);
+      max-width: min(24ch, calc(50% - var(--infinite-menu-tile, 160px) - 48px));
+      margin: 0;
+      font-size: clamp(0.88rem, 1.45cqw, 1.05rem);
+      line-height: 1.55;
+      text-shadow: var(--infinite-menu-shadow);
+      opacity: 0.78;
+      transform: translateY(-50%);
+    }
+
+    .infinite-menu__action {
+      position: absolute;
+      bottom: 7%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--infinite-menu-accent);
+      color: var(--infinite-menu-on-accent);
+      box-shadow: 0 12px 28px rgba(224, 38, 47, 0.36);
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translateX(-50%);
+    }
+
+    .infinite-menu__action:hover {
+      transform: translateX(-50%) scale(1.06);
+    }
+
+    .infinite-menu__action:focus-visible {
+      outline: 2px solid var(--infinite-menu-accent);
+      outline-offset: 3px;
+    }
+
+    .infinite-menu__info[data-moving='true'] .infinite-menu__title {
+      opacity: 0;
+      transform: translate(16px, -50%);
+      transition-duration: 0.18s;
+    }
+
+    .infinite-menu__info[data-moving='true'] .infinite-menu__description {
+      opacity: 0;
+      transform: translate(-16px, -50%);
+      transition-duration: 0.18s;
+    }
+
+    .infinite-menu__info[data-moving='true'] .infinite-menu__action {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px) scale(0.6);
+      transition-duration: 0.18s;
+    }
+
+    .infinite-menu__info[data-layout='stacked'] .infinite-menu__title {
+      top: auto;
+      right: 88px;
+      bottom: 48px;
+      left: 20px;
+      max-width: none;
+      font-size: clamp(1.2rem, 5.2cqw, 1.7rem);
+      text-align: left;
+      transform: none;
+    }
+
+    .infinite-menu__info[data-layout='stacked'] .infinite-menu__description {
+      top: auto;
+      right: 88px;
+      bottom: 18px;
+      left: 20px;
+      max-width: 36ch;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transform: none;
+    }
+
+    .infinite-menu__info[data-layout='stacked'] .infinite-menu__action {
+      right: 20px;
+      bottom: 18px;
+      left: auto;
+      transform: none;
+    }
+
+    .infinite-menu__info[data-layout='stacked'] .infinite-menu__action:hover {
+      transform: scale(1.06);
+    }
+
+    .infinite-menu__info[data-layout='stacked'][data-moving='true'] .infinite-menu__title,
+    .infinite-menu__info[data-layout='stacked'][data-moving='true'] .infinite-menu__description {
+      transform: translateY(12px);
+    }
+
+    .infinite-menu__info[data-layout='stacked'][data-moving='true'] .infinite-menu__action {
+      transform: translateY(12px) scale(0.6);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font: 600 14px/1 var(--disp);
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Category-wise Folders Section */
+    #folders {
+      padding: 22px 0 clamp(64px, 8vw, 100px);
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 230px;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 16px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--soft);
+      pointer-events: none;
+    }
+
+    .view-pill {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font: 600 13px/1 var(--disp);
+      cursor: pointer;
+    }
+
+    .view-pill.on {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .fnav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fnav button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .fnav button:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Glass Folder Cards Horizontal Carousel */
+    .folder-carousel {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 24px;
+      margin-top: 12px;
+      padding: 76px 6px 28px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      cursor: grab;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+    }
+
+    .folder-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .folder-carousel.drag {
+      cursor: grabbing;
+      user-select: none;
+      scroll-snap-type: none;
+    }
+
+    .folder-carousel .gf-root {
+      scroll-snap-align: start;
+    }
+
+    .gf-root {
+      --gf-px: 0;
+      --gf-py: 0;
+      --gf-ease: cubic-bezier(.2, .8, .2, 1);
+      --gf-spring: cubic-bezier(.34, 1.36, .5, 1);
+      --gf-hinge: 0deg;
+      --gf-lift: 42px;
+      --gf-spread: 0px;
+      --gf-fan: 0deg;
+      --gf-stack: 15px;
+      --gf-ink: #141416;
+      --gf-ink-soft: rgba(20, 20, 22, .58);
+      position: relative;
+      display: inline-block;
+      flex: none;
+      vertical-align: top;
+      font-family: var(--disp);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      isolation: isolate;
+    }
+
+    .gf-root[data-tone="dark"] {
+      --gf-ink: #f5f5f7;
+      --gf-ink-soft: rgba(245, 245, 247, .62);
+    }
+
+    .gf-root:hover,
+    .gf-root:focus-within {
+      --gf-hinge: -11deg;
+      --gf-lift: -34px;
+      --gf-spread: 8px;
+      --gf-fan: 1.4deg;
+      --gf-stack: 10px;
+    }
+
+    .gf-root[data-open] {
+      --gf-hinge: -24deg;
+      --gf-lift: -96px;
+      --gf-spread: 40px;
+      --gf-fan: 5deg;
+      --gf-stack: 30px;
+    }
+
+    .gf-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 340px;
+      height: 272px;
+      transform-origin: 0 0;
+    }
+
+    .gf-tilt {
+      position: absolute;
+      inset: 0;
+      transform: perspective(1400px) rotateX(calc(var(--gf-py) * -3deg)) rotateY(calc(var(--gf-px) * 4deg));
+      transition: transform .9s var(--gf-ease);
+    }
+
+    .gf-shadow {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: -6px;
+      height: 60px;
+      border-radius: 40px;
+      background: rgba(16, 18, 24, .32);
+      filter: blur(22px);
+      transform: translateX(calc(var(--gf-px) * -8px));
+      transition: transform .9s var(--gf-ease), opacity .9s var(--gf-ease);
+    }
+
+    .gf-root[data-tone="dark"] .gf-shadow {
+      background: rgba(0, 0, 0, .62);
+    }
+
+    .gf-back {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f3f3f4 0%, #e3e3e6 100%);
+    }
+
+    .gf-root[data-tone="dark"] .gf-back {
+      background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%);
+    }
+
+    .gf-art {
+      position: absolute;
+      left: -12px;
+      top: -12px;
+      width: 364px;
+      height: 296px;
+      max-width: none;
+      object-fit: cover;
+      transform: translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02);
+      transition: transform 1.1s var(--gf-ease), opacity 1.2s var(--gf-ease);
+    }
+
+    .gf-back-sheen {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 22%),
+        radial-gradient(120% 80% at 80% 0%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%);
+      pointer-events: none;
+    }
+
+    .gf-rim {
+      position: absolute;
+      left: 0;
+      top: 0;
+      max-width: none;
+      overflow: visible;
+      pointer-events: none;
+      fill: none;
+    }
+
+    .gf-back-rim {
+      width: 340px;
+      height: 272px;
+    }
+
+    .gf-back-rim path {
+      stroke: rgba(255, 255, 255, .45);
+      stroke-width: 1;
+    }
+
+    .gf-root[data-tone="dark"] .gf-back-rim path {
+      stroke: rgba(255, 255, 255, .16);
+    }
+
+    .gf-files {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      clip-path: inset(-400px -400px 10px -400px);
+    }
+
+    .gf-sheet-slot {
+      display: contents;
+    }
+
+    .gf-sheet {
+      all: unset;
+      box-sizing: border-box;
+      position: absolute;
+      left: 34px;
+      top: 96px;
+      width: 272px;
+      height: 184px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      pointer-events: auto;
+      background: #1a1a1d;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .85),
+        0 0 0 .5px rgba(0, 0, 0, .14),
+        0 10px 26px -8px rgba(10, 12, 20, .32);
+      transform-origin: 50% 100%;
+      transform:
+        translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1)) rotate(calc(var(--gf-jr) + var(--gf-slot) * var(--gf-fan)));
+      transition:
+        transform .75s var(--gf-spring) calc(var(--gf-depth) * 40ms),
+        box-shadow .4s var(--gf-ease),
+        translate .9s var(--gf-ease),
+        opacity .9s var(--gf-ease);
+    }
+
+    .gf-root[data-open] .gf-sheet:hover,
+    .gf-root[data-open] .gf-sheet:focus-visible {
+      transform:
+        translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1 - 18px)) rotate(calc(var(--gf-slot) * var(--gf-fan) * .6));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 .5px rgba(0, 0, 0, .12), 0 22px 40px -12px rgba(10, 12, 20, .45);
+      transition-delay: 0s;
+    }
+
+    .gf-sheet:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .gf-sheet-art {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 272px;
+      height: 184px;
+      max-width: none;
+      object-fit: cover;
+    }
+
+    .gf-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, 0) 42%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+      pointer-events: none;
+    }
+
+    .gf-sheet-head {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 11px;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .gf-sheet-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -.005em;
+      color: #fafafa;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+    }
+
+    .gf-sheet-meta {
+      flex: none;
+      font-size: 10px;
+      letter-spacing: .02em;
+      color: rgba(250, 250, 250, .72);
+    }
+
+    /* Front Frosted Glass Panel */
+    .gf-front {
+      position: absolute;
+      left: 0;
+      top: 74px;
+      width: 340px;
+      height: 198px;
+      z-index: 10;
+      -webkit-backdrop-filter: blur(22px) saturate(1.5);
+      backdrop-filter: blur(22px) saturate(1.5);
+      transform-origin: 50% 100%;
+      transform: perspective(760px) rotateX(var(--gf-hinge));
+      transition: transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease);
+    }
+
+    .gf-tint {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .56) 44%, rgba(252, 252, 252, .94) 100%);
+    }
+
+    .gf-root[data-tone="dark"] .gf-tint {
+      background: linear-gradient(180deg, rgba(22, 24, 30, .24) 0%, rgba(16, 18, 24, .68) 46%, rgba(10, 12, 16, .95) 100%);
+    }
+
+    .gf-spec {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(260px 200px at calc(50% + var(--gf-px) * 46%) calc(30% + var(--gf-py) * 40%), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 70%);
+      mix-blend-mode: soft-light;
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    .gf-root[data-tone="dark"] .gf-spec {
+      mix-blend-mode: screen;
+      opacity: .16;
+    }
+
+    .gf-front-rim {
+      width: 340px;
+      height: 198px;
+    }
+
+    .gf-front-rim path {
+      stroke-width: 2.4;
+      transition: stroke-width .3s var(--gf-ease);
+    }
+
+    .gf-root[data-tone="dark"] .gf-front-rim {
+      opacity: .55;
+    }
+
+    .gf-root[data-active] .gf-front-rim path {
+      stroke: var(--red);
+      stroke-width: 3.4;
+    }
+
+    .gf-hit {
+      all: unset;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .gf-hit:focus-visible~.gf-label .gf-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+
+    .gf-label {
+      position: absolute;
+      left: 26px;
+      bottom: 26px;
+      right: 92px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+      color: var(--gf-ink);
+    }
+
+    .gf-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -.012em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .gf-meta {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      color: var(--gf-ink-soft);
+      white-space: nowrap;
+    }
+
+    .gf-root[data-active] .gf-meta {
+      color: var(--red);
+    }
+
+    /* Bottom-right action key */
+    .gf-key {
+      all: unset;
+      box-sizing: border-box;
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      z-index: 12;
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #fff;
+      background: radial-gradient(120% 90% at 50% 0%, #3a3a3f 0%, #121214 55%, #050506 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        inset 0 -3px 8px rgba(0, 0, 0, .7),
+        0 0 0 1px rgba(0, 0, 0, .75),
+        0 14px 22px -8px rgba(0, 0, 0, .55);
+      transition: transform .35s var(--gf-spring), background .25s var(--gf-ease);
+    }
+
+    .gf-root[data-tone="dark"] .gf-key {
+      color: #111113;
+      background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #ececee 55%, #d2d2d6 100%);
+      box-shadow: inset 0 1px 0 #fff, inset 0 -3px 8px rgba(0, 0, 0, .14), 0 14px 22px -8px rgba(0, 0, 0, .7);
+    }
+
+    .gf-root[data-active] .gf-key {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 12px 24px -6px rgba(224, 38, 47, .55);
+    }
+
+    .gf-key:hover {
+      transform: translateY(-2px);
+    }
+
+    .gf-key:active {
+      transform: translateY(0) scale(.93);
+      transition-duration: .12s;
+    }
+
+    .gf-key:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .gf-key svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Entrance animation */
+    .gf-root:not([data-entered]) .gf-back,
+    .gf-root:not([data-entered]) .gf-back-rim {
+      translate: 0 22px;
+      opacity: 0;
+    }
+
+    .gf-root:not([data-entered]) .gf-sheet {
+      translate: 0 -120px;
+      opacity: 0;
+    }
+
+    .gf-root:not([data-entered]) .gf-front {
+      translate: 0 46px;
+      opacity: 0;
+    }
+
+    .gf-root:not([data-entered]) .gf-key {
+      opacity: 0;
+      scale: .6;
+    }
+
+    .gf-root:not([data-entered]) .gf-shadow {
+      opacity: 0;
+    }
+
+    .gf-back,
+    .gf-back-rim {
+      transition: translate 1s var(--gf-ease), opacity .9s var(--gf-ease);
+    }
+
+    .gf-root[data-entered] .gf-sheet {
+      transition-delay: calc(var(--gf-depth) * 40ms), 0s, calc(.18s + var(--gf-depth) * 90ms), calc(.18s + var(--gf-depth) * 90ms);
+    }
+
+    .gf-root[data-entered] .gf-front {
+      transition-delay: 0s, .42s, .42s;
+    }
+
+    .gf-key {
+      transition: transform .35s var(--gf-spring), background .25s var(--gf-ease), opacity .6s var(--gf-ease) .7s, scale .7s var(--gf-spring) .7s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .gf-root *,
+      .gf-root *::before,
+      .gf-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation: none !important;
+      }
+
+      .gf-tilt {
+        transform: none;
+      }
+    }
+
+    /* Active Open Folder Drawer */
+    #folderDrawer {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .drawer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .crumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .crumb button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: 500 13px/1 var(--disp);
+      cursor: pointer;
+    }
+
+    .crumb h3 {
+      font-size: clamp(22px, 3vw, 30px);
+    }
+
+    .crumb span.cnt {
+      font-size: 13px;
+      color: var(--soft);
+      font-weight: 500;
+    }
+
+    .folder-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .folder-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .folder-tabs button {
+      flex: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--soft);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font: 500 13px/1 var(--disp);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .folder-tabs button.on {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* Photo Grid inside open folder */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      position: relative;
+      border: 0;
+      padding: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--card);
+      cursor: zoom-in;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .photo-card img.rot90 {
+      transform: rotate(90deg) scale(1.36);
+    }
+
+    .photo-card img.portrait {
+      object-position: 50% 20%;
+    }
+
+    .photo-card:hover img:not(.rot90) {
+      transform: scale(1.06);
+    }
+
+    .photo-card:hover img.rot90 {
+      transform: rotate(90deg) scale(1.44);
+    }
+
+    .photo-cap {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(transparent, rgba(7, 9, 13, 0.86));
+      color: #fff;
+      text-align: left;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .photo-card:hover .photo-cap,
+    .photo-card:focus-visible .photo-cap {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .photo-cap {
+        opacity: 1;
+      }
+    }
+
+    .photo-cap b {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .photo-cap small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      color: var(--soft);
+    }
+
+    /* Lightbox */
+    #lb {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: 96vw;
+      max-height: 94vh;
+      overflow: visible;
+    }
+
+    #lb::backdrop {
+      background: rgba(5, 7, 10, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .lb-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #lb img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    #lb img.rot90 {
+      transform: rotate(90deg);
+      max-height: 64vh;
+    }
+
+    .lb-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .lb-meta .tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+    }
+
+    .lb-jump {
+      border: 0;
+      background: var(--red);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font: 600 12px/1 var(--disp);
+      cursor: pointer;
+    }
+
+    .lb-btn {
+      position: fixed;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(16, 20, 28, 0.86);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    #lbx {
+      top: 16px;
+      right: 16px;
+    }
+
+    #lbPrev {
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    #lbNext {
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Shared footer: identical to index.html & about.html */
+    footer.amf {
+      background: #050b1f;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 52px 0 calc(34px + env(safe-area-inset-bottom, 0px));
+      font-size: 15px;
+      border-top: 3px solid #e0262f;
+    }
+
+    footer.amf .wrap {
+      display: block;
+    }
+
+    footer.amf .top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    footer.amf .top img {
+      width: 52px;
+      height: 48px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 11px;
+      padding: 3px;
+      flex: none;
+    }
+
+    footer.amf .top b {
+      display: block;
+      font-family: var(--disp);
+      font-weight: 600;
+      font-size: 26px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    footer.amf .top small {
+      display: block;
+      font-family: "Tiro Devanagari Hindi", serif;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 4px;
+    }
+
+    footer.amf .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px 32px;
+      margin-top: 32px;
+    }
+
+    footer.amf h4 {
+      margin: 0 0 8px;
+      font-family: Poppins, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff5a62;
+    }
+
+    footer.amf p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    footer.amf a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer.amf .pg {
+      display: flex;
+      gap: 20px;
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+    }
+
+    footer.amf .cp {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="nav">
+    <a class="brand" href="index.html">
+      <img src="img/logo.png" alt="Anand Marble logo" />
+      <span><b>Anand Marble</b><small>Darbhanga</small></span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#top" class="on">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero with React Bits InfiniteMenu 3D Sphere -->
+  <section id="hero">
+    <div id="top"></div>
+    <div id="infiniteMenu" class="infinite-menu" tabindex="0" role="group" aria-roledescription="carousel"
+      aria-label="Anand Marble 3D Showroom Sphere">
+      <canvas id="imCanvas" class="infinite-menu__canvas" aria-label="Interactive 3D showroom image sphere"></canvas>
+      <div id="imFallback" class="infinite-menu__fallback"></div>
+
+      <div id="imLoader" class="im-loader" aria-live="polite">
+        <svg viewBox="0 0 50 50" aria-hidden="true">
+          <circle class="track" cx="25" cy="25" r="22" />
+          <circle class="prog" id="imProg" cx="25" cy="25" r="22" />
+        </svg>
+        <span id="imLoadTxt">Loading 3D · 0%</span>
+      </div>
+
+      <div id="imInfo" class="infinite-menu__info" data-moving="true" data-layout="side">
+        <h2 id="imTitle" class="infinite-menu__title"></h2>
+        <p id="imDesc" class="infinite-menu__description"></p>
+        <button id="imAction" type="button" class="infinite-menu__action" aria-label="Open photo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category-wise Folders -->
+  <section id="folders">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <p class="kick">Sorted by Category</p>
+          <h2>Showroom folders</h2>
+        </div>
+        <div class="tools-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search tiles, bath, lighting..."
+              aria-label="Search gallery photos" />
+          </div>
+          <button type="button" class="view-pill" id="viewAllBtn">View All 147</button>
+          <div class="fnav" aria-label="Scroll folders">
+            <button type="button" id="fPrev" aria-label="Previous folders">‹</button>
+            <button type="button" id="fNext" aria-label="Next folders">›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Visual Category Folders Carousel -->
+      <div class="folder-carousel" id="folderGrid"></div>
+
+      <!-- Opened Folder View -->
+      <div id="folderDrawer">
+        <div class="drawer-bar">
+          <div class="crumb">
+            <button type="button" id="backFoldersBtn">↑ Folders</button>
+            <h3 id="drawerTitle">Tiles, Marble &amp; Surfaces</h3>
+            <span class="cnt" id="drawerCount">20 photos</span>
+          </div>
+        </div>
+        <div class="folder-tabs" id="folderTabs"></div>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="amf">
+    <div class="wrap">
+      <div class="top">
+        <img src="img/logo.png" alt="" />
+        <div>
+          <b>Anand Marble</b>
+          <small>आपकी विरासत का घर</small>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="c">
+          <h4>Jhanjharpur · Flagship</h4>
+          <p>NH-27, Parsa Chowk, Jhanjharpur<br /><a href="tel:+917545999947">75459 99947</a></p>
+        </div>
+        <div class="c">
+          <h4>Darbhanga</h4>
+          <p>Mabbi Chowk, Kamtaul Road, Darbhanga 846005<br /><a href="tel:+916287798071">62877 98071</a></p>
+        </div>
+        <div class="c">
+          <h4>Supaul</h4>
+          <p>Near J.P. Place, Saraigarh Bhaptiyahi, Supaul</p>
+        </div>
+        <div class="c">
+          <h4>Write to us</h4>
+          <p><a href="mailto:anandmarbledarbhanga@gmail.com">anandmarbledarbhanga@gmail.com</a><br /><a
+              href="https://wa.me/916287798071">WhatsApp 62877 98071</a></p>
+        </div>
+      </div>
+      <div class="pg">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="cp">© Anand Marble · Authorised Kajaria Galaxy showrooms</p>
+    </div>
+  </footer>
+
+  <dialog id="lb">
+    <button class="lb-btn" id="lbx" aria-label="Close">✕</button>
+    <button class="lb-btn" id="lbPrev" aria-label="Previous photo">←</button>
+    <button class="lb-btn" id="lbNext" aria-label="Next photo">→</button>
+    <div class="lb-wrap">
+      <img id="lbi" alt="" />
+      <div class="lb-meta">
+        <span id="lbc"></span>
+        <span class="tag" id="lbCat"></span>
+        <span class="tag" id="lbNum"></span>
+        <button type="button" class="lb-jump" id="lbJump">Open Folder</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /* ---------- Complete Categorized Gallery Data (all 147 unique images) ---------- */
+    const FOLDERS = [
+      {
+        id: "tiles",
+        name: "Tiles, Marble & Surfaces",
+        desc: "Kajaria Eternity, Duratech, Vitronite slabs, marble & kitchen walls.",
+        items: [
+          ["tilewall.webp", "Tile Samples Wall"],
+          ["vitronite.webp", "Kajaria Vitronite 1200×1800mm Slabs"],
+          ["duratech.webp", "Kajaria Duratech Display"],
+          ["eternity.webp", "Kajaria Eternity Feature Gallery"],
+          ["corridor.webp", "Full-Height Tile Corridor"],
+          ["g076.webp", "Gold-Trimmed Marble Archway"],
+          ["marble.webp", "Blue & Dark Marble Slabs"],
+          ["lounge.webp", "Grey Marble Feature Wall Lounge"],
+          ["kitchen.webp", "Kitchen Wall Tiles & Backsplash"],
+          ["AM_photo_029.jpg", "Modular Kitchen Tile Backsplash"],
+          ["AM_photo_015.jpg", "Outdoor Turf & Patterned Floor Tiles"],
+          ["AM_photo_039.jpg", "Wood-Grain & Slate Tile Panels"],
+          ["AM_photo_041.jpg", "Textured Stone & Wood-Look Bays"],
+          ["g046.webp", "Circular Tile & Turf Feature Board"],
+          ["g051.webp", "Granite & Polished Slab Wall"],
+          ["AM_photo_052.jpg", "Tile Sample Display Racks"],
+          ["g065.webp", "Patterned Moroccan & Terracotta Tiles"],
+          ["AM_photo_105.jpg", "Marble-Vein Wall & Counter Bay"],
+          ["AM_owner_007.jpg", "Tile Gallery Display Aisle"],
+          ["AM_owner_020.jpg", "Dark Marble Slab Display Niche"]
+        ]
+      },
+      {
+        id: "bath",
+        name: "Bath & Sanitaryware",
+        desc: "Designer washroom bays, vanities, mirrors, basins & Kerovit fittings.",
+        items: [
+          ["bath-oval.webp", "Oval-Mirror Bathroom Suite"],
+          ["AM_owner_002.jpg", "Wide Oval-Mirror Bath Bay"],
+          ["bath-dark.webp", "Dark Marble Twin-Basin Washroom"],
+          ["bath-gold.webp", "Gold Geometric Mirror & Vanity"],
+          ["bath-wood.webp", "Timber Vanity Washroom Bay"],
+          ["bath-black.webp", "Black Marble Multi-Basin Wall"],
+          ["panels.webp", "Partition & Twin-Basin Display"],
+          ["AM_photo_004.jpg", "Patterned Tile & Timber Vanity"],
+          ["AM_photo_008.jpg", "Twin-Bay Stone Washroom Display"],
+          ["g011.webp", "Mosaic Arch Mirror & Vanity"],
+          ["AM_photo_017.jpg", "Blue Geometric Tile & Floating Basin"],
+          ["AM_photo_018.jpg", "Pendant-Lit Mirror & Dark Vanity"],
+          ["g021.webp", "Marble-Vein Alcove & Oval Mirror"],
+          ["AM_photo_022.jpg", "Hex-Mirror Timber Washroom Corner"],
+          ["AM_photo_030.jpg", "Arched Stone Washroom Suite"],
+          ["AM_photo_035.jpg", "Cobalt Mosaic Bath Display"],
+          ["g055.webp", "Kerovit Sanitaryware & Faucet Wall"],
+          ["AM_photo_079.jpg", "Wall-Hung WC & Urinal Display"],
+          ["AM_photo_080.jpg", "Dark Marble Vanity & Pendant"],
+          ["AM_photo_098.jpg", "Round-Mirror Light Marble Vanity"],
+          ["AM_photo_100.jpg", "Warm-Lit Stone Basin Bay"],
+          ["g104.webp", "Chevron Tile & Brass-Frame Basin"]
+        ]
+      },
+      {
+        id: "lighting",
+        name: "Lighting & Chandeliers",
+        desc: "Crystal chandeliers, pendant lights, backlit walls & outdoor lamps.",
+        items: [
+          ["chandelier.webp", "Grand Crystal Chandeliers & Lamps"],
+          ["lights.webp", "Backlit Lighting Wall & Lounge"],
+          ["lamp.webp", "Rope & Warm Pendant Lamps"],
+          ["g003.webp", "Sconce & Pendant Wall with Seating"],
+          ["AM_photo_019.jpg", "Cascading Gold Ring Chandelier"],
+          ["g023.webp", "Outdoor & Gate Lantern Shelves"],
+          ["g042.webp", "Spiral Cascading Crystal Chandeliers"],
+          ["g044.webp", "Chandelier, Dome & Bollard Aisle"],
+          ["g054.webp", "Hanging Pendant & Dining Light Bay"],
+          ["g064.webp", "Tall Garden Post Lamps & Chandelier"],
+          ["AM_photo_084.jpg", "Outdoor Post Lights & Floral Aisle"]
+        ]
+      },
+      {
+        id: "decor",
+        name: "Home Décor & Gifts",
+        desc: "Brass murals, Buddha sculptures, pooja corners, vases & gift collectibles.",
+        items: [
+          ["decor-hall.webp", "Main Décor & Chandelier Hall"],
+          ["hall.webp", "Showroom Floor & Gift Shelves"],
+          ["wallart.webp", "Brass Ganesha & Metal Wall Murals"],
+          ["vases.webp", "Sculpted Monochrome Face Vases"],
+          ["ladies.webp", "Hand-Painted Lady Figurines"],
+          ["AM_owner_018.jpg", "Figurine Collection Close-Up"],
+          ["figurines.webp", "Vintage Couple Figurines"],
+          ["owls.webp", "Captain & Sailor Figurines"],
+          ["buddha.webp", "Stone Buddha Against Patterned Tile"],
+          ["pooja.webp", "Illuminated Golden Pooja Corner"],
+          ["shelves.webp", "Glass Shelves of Gift Collectibles"],
+          ["cafe.webp", "Timber Café Corner & Wall Murals"],
+          ["AM_owner_025.jpg", "Timber Café & Lounge Seating"],
+          ["AM_photo_005.jpg", "Brass Wall Art & Chandelier Bay"],
+          ["g007.webp", "Floral-Framed Buddha Centerpiece"],
+          ["g010.webp", "Entrance & Blossom Tree Display"],
+          ["AM_photo_012.jpg", "White Gift & Home Accent Shelves"],
+          ["AM_photo_014.jpg", "Curated Glass Gift Gallery"],
+          ["AM_photo_027.jpg", "Illuminated Décor & Statue Aisle"],
+          ["g028.webp", "Showroom Corridor & Wall Art"],
+          ["AM_photo_031.jpg", "Design Lounge & Sample Studio"],
+          ["AM_photo_040.jpg", "Double-Sided Gift & Statue Display"],
+          ["AM_photo_047.jpg", "Standing Bronze Buddha Fountain"],
+          ["AM_photo_048.jpg", "Metal Wall Clock & Bicycle Accent"],
+          ["g058.webp", "Full Wall of Brass Murals & Showpieces"],
+          ["g066.webp", "Porcelain Couple & Rabbit Figurines"],
+          ["g072.webp", "Tiered Glass Shelves & Planters"],
+          ["AM_photo_078.jpg", "Figurine & Miniature Collectibles Shelf"],
+          ["AM_photo_086.jpg", "Warm-Lit Brass & Wooden Figurines"],
+          ["AM_photo_091.jpg", "Wall Art, Clocks & Metal Hangings"],
+          ["AM_photo_093.jpg", "Meditating Buddha & Floral Aisle"],
+          ["AM_photo_101.jpg", "Consultation Desk & Hardware Wall"],
+          ["AM_photo_103.jpg", "Décor Counter & Floral Wall"],
+          ["AM_photo_106.jpg", "Showroom Passage & Accent Tree"],
+          ["AM_owner_026.jpg", "I-Decor Curtains, Wallpapers & Rugs"],
+          ["AM_owner_027.jpg", "Buddha Statue & Floral Wall Aisle"]
+        ]
+      },
+      {
+        id: "plants",
+        name: "Plants & Outdoor",
+        desc: "Artificial palms, cherry blossoms, turf corners & decorative planters.",
+        items: [
+          ["plants.webp", "Artificial Palms & Indoor Garden"],
+          ["flowers.webp", "Flower Arrangement & Planter Wall"],
+          ["garden.webp", "Garden Planters & Sculpture Corner"],
+          ["AM_photo_006.jpg", "Autumn Blossom Potted Tree"],
+          ["AM_photo_020.jpg", "Lush Artificial Palms & Foliage"],
+          ["g025.webp", "Colourful Floral & Planter Shelves"],
+          ["AM_photo_049.jpg", "Potted Indoor Tree at Bay Entrance"],
+          ["AM_photo_050.jpg", "Pink Cherry Blossom Stem"],
+          ["g056.webp", "Green Turf & Potted Plant Lounge"],
+          ["AM_photo_062.jpg", "Tall Decorative Palm"],
+          ["AM_photo_088.jpg", "Red Blossom Tree & Lighting Aisle"],
+          ["AM_photo_089.jpg", "Indoor Foliage & Planter Collection"],
+          ["AM_photo_096.jpg", "Glass Shelf Planters & Succulents"],
+          ["AM_photo_097.jpg", "Ficus Tree & Corridor View"]
+        ]
+      },
+      {
+        id: "showrooms",
+        name: "Showrooms & Exteriors",
+        desc: "Darbhanga, Jhanjharpur flagship & Supaul showroom buildings.",
+        items: [
+          ["facade.webp", "Darbhanga Showroom Front Elevation"],
+          ["facade-night.webp", "Darbhanga Showroom Illuminated at Dusk"],
+          ["jhanjharpur-showroom.webp", "Jhanjharpur Flagship Kajaria Galaxy"],
+          ["unnamed (1).webp", "Jhanjharpur Grand Opening Red Carpet"],
+          ["supaul-showroom.webp", "Supaul Showroom Facade"],
+          ["street.webp", "Mabbi Chowk Building from Road"],
+          ["AM_owner_038.jpg", "Anand Marble Building at Twilight"],
+          ["AM_photo_013.jpg", "Kajaria Showroom Entrance, Darbhanga"],
+          ["g016.webp", "Wide Twilight View of Showroom"],
+          ["AM_photo_026.jpg", "Mabbi Chowk Complex Facade"],
+          ["AM_photo_033.jpg", "Astral Pipes & Anand Marble Branch"],
+          ["AM_photo_034.jpg", "Modern Curved Exterior Facade"],
+          ["AM_photo_053.jpg", "Paints & Pipes Counter"],
+          ["AM_photo_057.jpg", "Approach Road to Darbhanga Showroom"],
+          ["AM_photo_063.jpg", "Storefront Market View"],
+          ["AM_photo_069.jpg", "Kajaria Galaxy Glass Tower"],
+          ["AM_photo_075.jpg", "Highway Approach Signage"],
+          ["AM_photo_082.jpg", "Multi-Storey Showroom Tower"],
+          ["AM_photo_083.jpg", "Showroom Signage Close-Up"],
+          ["g087.webp", "Wide Signage & Building Front"],
+          ["AM_photo_092.jpg", "Street View from Kamtaul Road"],
+          ["AM_photo_094.jpg", "Side Angle of Showroom Tower"],
+          ["g095.webp", "Front Entrance & Parking"]
+        ]
+      },
+      {
+        id: "people",
+        name: "People & Events",
+        desc: "Leadership, showroom team & celebration moments across Mithila.",
+        items: [
+          ["govind-jha-desk.webp", "Govind Kumar Jha · Founder & Owner", "portrait"],
+          ["govind-jha-suit.webp", "Govind Kumar Jha · Executive Portrait", "portrait"],
+          ["ashok-kajaria.webp", "Ashok Kajaria · Chairman, Kajaria Ceramics", "portrait"],
+          ["AM_photo_060.jpg", "Flag Hoisting Celebration"],
+          ["AM_photo_061.jpg", "Showroom Team Assisting at Display"],
+          ["g068.webp", "National Day Celebration at Showroom"],
+          ["AM_photo_081.jpg", "Team Gathering Outside Showroom"],
+          ["g102.webp", "Showroom Staff & Family Celebration"]
+        ]
+      },
+      {
+        id: "catalog",
+        name: "Catalog & Brand Posters",
+        desc: "Kajaria, Kerovit & Anand Marble promotional showcases.",
+        items: [
+          ["AM_owner_010.jpg", "Interior Décor & Gifts Poster"],
+          ["AM_owner_011.jpg", "Kajaria Vitronite 1200×1800mm Poster"],
+          ["AM_owner_012.jpg", "Kerovit Sanitaryware Poster"],
+          ["AM_owner_013.jpg", "Tiles That Meet Your Needs Poster"],
+          ["AM_owner_014.jpg", "Premium Sanitaryware Poster"],
+          ["AM_owner_015.jpg", "Luxury Floor Tiles Poster"],
+          ["AM_owner_032.jpg", "Luxurious Floor & Stair Tiles Poster"],
+          ["AM_owner_033.jpg", "Freestanding Bathtub & Bath Poster"],
+          ["AM_owner_035.jpg", "New Collection Tiles & Marble Poster"],
+          ["AM_owner_036.jpg", "Mabbi Chowk Darbhanga Opening Banner"],
+          ["AM_owner_037.jpg", "Kerovit By Kajaria Brand Card"],
+          ["AM_photo_073.jpg", "Customised Home Interiors Poster"],
+          ["AM_photo_074.jpg", "Tiles · Marble · Interior · Gift Poster"]
+        ]
+      }
+    ];
+
+    // Flatten all items with folder metadata for search, sphere, and lightbox
+    const ALL_ITEMS = FOLDERS.flatMap((f) =>
+      f.items.map(([file, title, cls]) => ({
+        file,
+        title,
+        cls: cls || "",
+        folderId: f.id,
+        folderName: f.name
+      }))
+    );
+
+    const webPath = (file) => encodeURI("img-web/" + file.replace(/\.(jpe?g|png|webp)$/i, ".webp"));
+    const thumbPath = (file) => encodeURI("img-thumb/" + file.replace(/\.(jpe?g|png|webp)$/i, ".webp"));
+
+    // Curated 36-photo mix for the InfiniteMenu 3D Sphere hero across main categories
+    const SPHERE_CATS = ["tiles", "bath", "lighting", "decor", "plants", "showrooms"];
+    const SPHERE_ITEMS = [];
+    for (let round = 0; round < 6; round++) {
+      for (const cid of SPHERE_CATS) {
+        const folder = FOLDERS.find((f) => f.id === cid);
+        if (folder && folder.items[round]) {
+          const [file, title] = folder.items[round];
+          SPHERE_ITEMS.push({
+            file,
+            image: thumbPath(file),
+            title,
+            description: `${folder.name} — ${folder.desc}`,
+            folderId: folder.id,
+            folderName: folder.name
+          });
+        }
+      }
+    }
+    window.__AM_SPHERE_ITEMS__ = SPHERE_ITEMS;
+
+    const $ = (id) => document.getElementById(id);
+    let activeFolderId = FOLDERS[0].id;
+    let viewAllMode = false;
+    let searchQuery = "";
+    let currentGridList = [];
+    let currentLbIdx = 0;
+
+    /* ---------- Render Glass Folder Cards (ported from glass-folder-cards.tsx) ---------- */
+    const GF_W = 340;
+    const GF_H = 272;
+    const GF_HEADROOM = 54;
+    const GF_FRONT_H = GF_H - 74;
+    const GF_BACK_PATH =
+      "M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z";
+    const GF_FRONT_PATH =
+      "M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 " +
+      (GF_FRONT_H - 22) +
+      "A22 22 0 0 1 318 " +
+      GF_FRONT_H +
+      "L22 " +
+      GF_FRONT_H +
+      "A22 22 0 0 1 0 " +
+      (GF_FRONT_H - 22) +
+      "Z";
+
+    function gfHash(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+      return h >>> 0;
+    }
+
+    function gfRng(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const darkMedia = matchMedia("(prefers-color-scheme: dark)");
+    let openedFolderId = null;
+    let gfObserver = null;
+
+    function syncFolderTones() {
+      const tone = darkMedia.matches ? "dark" : "light";
+      document.querySelectorAll(".gf-root").forEach((el) => (el.dataset.tone = tone));
+    }
+    darkMedia.addEventListener?.("change", syncFolderTones);
+
+    function syncFolderStates() {
+      $("folderGrid").querySelectorAll(".gf-root").forEach((el) => {
+        const fid = el.dataset.folderId;
+        const isActive = !viewAllMode && activeFolderId === fid;
+        const isOpen = openedFolderId === fid;
+        el.toggleAttribute("data-active", isActive);
+        el.toggleAttribute("data-open", isOpen);
+        el.querySelector(".gf-hit")?.setAttribute("aria-expanded", String(isOpen));
+        el.querySelector(".gf-files")?.toggleAttribute("inert", !isOpen);
+      });
+
+      $("folderTabs").innerHTML =
+        `<button type="button" class="${viewAllMode ? "on" : ""}" data-folder="__all">All Photos (${ALL_ITEMS.length})</button>` +
+        FOLDERS.map(
+          (f) =>
+            `<button type="button" class="${!viewAllMode && activeFolderId === f.id ? "on" : ""}" data-folder="${f.id}">${f.name} (${f.items.length})</button>`
+        ).join("");
+    }
+
+    function renderFolders() {
+      const grid = $("folderGrid");
+      if (grid.children.length === FOLDERS.length) {
+        syncFolderStates();
+        return;
+      }
+
+      const tone = darkMedia.matches ? "dark" : "light";
+      const folderW = innerWidth < 400 ? 256 : 276;
+      const k = folderW / GF_W;
+      const folderH = Math.round((GF_H + GF_HEADROOM) * k);
+
+      grid.innerHTML = FOLDERS.map((f, fIdx) => {
+        const preview = f.items.slice(0, 4);
+        const isActive = !viewAllMode && activeFolderId === f.id;
+        const isOpen = openedFolderId === f.id;
+        const backImg = thumbPath(f.items[0][0]);
+
+        const sheetsHtml = preview
+          .map(([file, title], v) => {
+            const slot = preview.length <= 1 ? 0 : (v / (preview.length - 1)) * 2 - 1;
+            const depth = preview.length - 1 - v;
+            const jitter = gfRng(gfHash(title) + v);
+            const jx = ((jitter() - 0.5) * 10).toFixed(2) + "px";
+            const jr = ((jitter() - 0.5) * 3.2).toFixed(2) + "deg";
+            return `
+              <div role="listitem" class="gf-sheet-slot">
+                <button
+                  type="button"
+                  class="gf-sheet"
+                  data-sheet-folder="${f.id}"
+                  data-sheet-idx="${v}"
+                  style="--gf-slot:${slot};--gf-depth:${depth};--gf-jx:${jx};--gf-jr:${jr};z-index:${v + 1};"
+                  aria-label="Preview ${title}"
+                >
+                  <img class="gf-sheet-art" src="${thumbPath(file)}" alt="" width="272" height="184" loading="lazy" draggable="false" />
+                  <span class="gf-sheet-head">
+                    <span class="gf-sheet-name">${title}</span>
+                    <span class="gf-sheet-meta">${String(v + 1).padStart(2, "0")}</span>
+                  </span>
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <div
+            class="gf-root"
+            data-folder-id="${f.id}"
+            data-tone="${tone}"
+            data-entered="true"
+            ${isActive ? 'data-active="true"' : ""}
+            ${isOpen ? 'data-open="true"' : ""}
+            style="width:${folderW}px;height:${folderH}px;"
+          >
+            <div class="gf-stage" style="transform:translateY(${(GF_HEADROOM * k).toFixed(2)}px) scale(${k.toFixed(4)})">
+              <div class="gf-tilt">
+                <div class="gf-shadow" aria-hidden="true"></div>
+                <div class="gf-back" style="clip-path:path('${GF_BACK_PATH}')" aria-hidden="true">
+                  <img class="gf-art" src="${backImg}" alt="" width="364" height="296" loading="lazy" draggable="false" />
+                  <div class="gf-back-sheen"></div>
+                </div>
+                <svg class="gf-rim gf-back-rim" viewBox="0 0 ${GF_W} ${GF_H}" aria-hidden="true">
+                  <path d="${GF_BACK_PATH}" />
+                </svg>
+
+                <div class="gf-front" style="clip-path:path('${GF_FRONT_PATH}')">
+                  <div class="gf-tint" aria-hidden="true"></div>
+                  <div class="gf-spec" aria-hidden="true"></div>
+                  <svg class="gf-rim gf-front-rim" viewBox="0 0 ${GF_W} ${GF_FRONT_H}" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="gf-rim-${f.id}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fff" stop-opacity="0.95" />
+                        <stop offset="0.35" stop-color="#fff" stop-opacity="0.35" />
+                        <stop offset="1" stop-color="#fff" stop-opacity="0.12" />
+                      </linearGradient>
+                    </defs>
+                    <path d="${GF_FRONT_PATH}" stroke="url(#gf-rim-${f.id})" />
+                  </svg>
+                  <button
+                    type="button"
+                    class="gf-hit"
+                    data-folder-hit="${f.id}"
+                    aria-expanded="${isOpen}"
+                    aria-label="Open ${f.name}, ${f.items.length} photos"
+                  ></button>
+                  <div class="gf-label">
+                    <span class="gf-title">${f.name}</span>
+                    <span class="gf-meta">${f.items.length} photos</span>
+                  </div>
+                </div>
+
+                <div class="gf-files" role="list" aria-label="${f.name} preview">${sheetsHtml}</div>
+
+                <button
+                  type="button"
+                  class="gf-key"
+                  data-folder-jump="${f.id}"
+                  aria-label="Browse all ${f.items.length} photos in ${f.name}"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Pointer parallax tilt per glass folder + closed-files inert sync
+      grid.querySelectorAll(".gf-root").forEach((el) => {
+        const filesEl = el.querySelector(".gf-files");
+        filesEl?.toggleAttribute("inert", !el.hasAttribute("data-open"));
+        let raf = 0, px = 0, py = 0;
+        const write = () => {
+          raf = 0;
+          el.style.setProperty("--gf-px", px.toFixed(3));
+          el.style.setProperty("--gf-py", py.toFixed(3));
+        };
+        el.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          const r = el.getBoundingClientRect();
+          px = ((e.clientX - r.left) / r.width) * 2 - 1;
+          py = ((e.clientY - r.top) / r.height) * 2 - 1;
+          if (!raf) raf = requestAnimationFrame(write);
+        });
+        el.addEventListener("pointerleave", () => {
+          px = 0;
+          py = 0;
+          if (!raf) raf = requestAnimationFrame(write);
+        });
+      });
+
+      $("folderTabs").innerHTML =
+        `<button type="button" class="${viewAllMode ? "on" : ""}" data-folder="__all">All Photos (${ALL_ITEMS.length})</button>` +
+        FOLDERS.map(
+          (f) =>
+            `<button type="button" class="${!viewAllMode && activeFolderId === f.id ? "on" : ""}" data-folder="${f.id}">${f.name} (${f.items.length})</button>`
+        ).join("");
+    }
+
+    // Carousel arrows & pointer drag-to-scroll for #folderGrid
+    (() => {
+      const rail = $("folderGrid");
+      let drag = false, sx = 0, sl = 0;
+      window.__AM_FOLDER_DRAGGED__ = false;
+
+      rail.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        drag = true;
+        window.__AM_FOLDER_DRAGGED__ = false;
+        sx = e.clientX;
+        sl = rail.scrollLeft;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const dx = e.clientX - sx;
+        if (Math.abs(dx) > 6) {
+          window.__AM_FOLDER_DRAGGED__ = true;
+          rail.classList.add("drag");
+        }
+        if (window.__AM_FOLDER_DRAGGED__) {
+          rail.scrollLeft = sl - dx;
+        }
+      });
+      window.addEventListener("pointerup", () => {
+        if (!drag) return;
+        drag = false;
+        rail.classList.remove("drag");
+        setTimeout(() => { window.__AM_FOLDER_DRAGGED__ = false; }, 30);
+      });
+
+      const step = () => {
+        const card = rail.querySelector(".gf-root");
+        return ((card ? card.offsetWidth : 276) + 24) * (innerWidth >= 820 ? 2 : 1);
+      };
+      $("fNext").addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+      $("fPrev").addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+    })();
+
+    // Staggered entrance once when #folderGrid enters viewport
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      let playedEntrance = false;
+      gfObserver = new IntersectionObserver(
+        (entries) => {
+          if (playedEntrance || !entries.some((e) => e.isIntersecting)) return;
+          playedEntrance = true;
+          gfObserver.disconnect();
+          const roots = [...$("folderGrid").querySelectorAll(".gf-root")];
+          roots.forEach((r) => r.removeAttribute("data-entered"));
+          requestAnimationFrame(() => {
+            roots.forEach((r, i) => setTimeout(() => r.setAttribute("data-entered", "true"), i * 85));
+          });
+        },
+        { threshold: 0.12 }
+      );
+      gfObserver.observe($("folderGrid"));
+    }
+
+    function renderDrawer() {
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        currentGridList = ALL_ITEMS.filter(
+          (it) => it.title.toLowerCase().includes(q) || it.folderName.toLowerCase().includes(q) || it.file.toLowerCase().includes(q)
+        );
+        $("drawerTitle").textContent = `Search results for “${searchQuery.trim()}”`;
+        $("drawerCount").textContent = `${currentGridList.length} ${currentGridList.length === 1 ? "photo" : "photos"}`;
+      } else if (viewAllMode) {
+        currentGridList = ALL_ITEMS;
+        $("drawerTitle").textContent = "All Showroom Photos";
+        $("drawerCount").textContent = `${currentGridList.length} photos`;
+      } else {
+        const folder = FOLDERS.find((f) => f.id === activeFolderId) || FOLDERS[0];
+        currentGridList = folder.items.map(([file, title, cls]) => ({
+          file,
+          title,
+          cls: cls || "",
+          folderId: folder.id,
+          folderName: folder.name
+        }));
+        $("drawerTitle").textContent = folder.name;
+        $("drawerCount").textContent = `${currentGridList.length} photos`;
+      }
+
+      $("viewAllBtn").classList.toggle("on", viewAllMode && !q);
+
+      if (!currentGridList.length) {
+        $("photoGrid").innerHTML = `<div class="empty-state">No photos matched “${searchQuery.trim()}”. Try another keyword like <b>marble</b>, <b>bath</b>, or <b>chandelier</b>.</div>`;
+        return;
+      }
+
+      $("photoGrid").innerHTML = currentGridList
+        .map(
+          (it, idx) => `
+              <button type="button" class="photo-card" data-idx="${idx}" aria-label="Open ${it.title}">
+                <img src="${thumbPath(it.file)}" alt="${it.title}" class="${it.cls}" loading="lazy" />
+                <span class="photo-cap">
+                  <b>${it.title}</b>
+                  <small>${it.folderName}</small>
+                </span>
+              </button>
+            `
+        )
+        .join("");
+    }
+
+    function openFolder(folderId, scroll = true) {
+      if (folderId === "__all") {
+        viewAllMode = true;
+        openedFolderId = null;
+        history.replaceState(null, "", "#all");
+      } else {
+        viewAllMode = false;
+        activeFolderId = folderId;
+        history.replaceState(null, "", "#" + folderId);
+      }
+      searchQuery = "";
+      $("searchInput").value = "";
+      renderFolders();
+      renderDrawer();
+      if (scroll) {
+        $("folderDrawer").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    $("folderGrid").addEventListener("click", (e) => {
+      if (window.__AM_FOLDER_DRAGGED__) return;
+      const sheet = e.target.closest("[data-sheet-folder]");
+      if (sheet) {
+        const folder = FOLDERS.find((f) => f.id === sheet.dataset.sheetFolder);
+        if (folder) {
+          const list = folder.items.map(([file, title, cls]) => ({
+            file,
+            title,
+            cls: cls || "",
+            folderId: folder.id,
+            folderName: folder.name
+          }));
+          showLightbox(list, +sheet.dataset.sheetIdx);
+        }
+        return;
+      }
+
+      const jump = e.target.closest("[data-folder-jump]");
+      if (jump) {
+        openedFolderId = jump.dataset.folderJump;
+        openFolder(jump.dataset.folderJump, true);
+        return;
+      }
+
+      const hit = e.target.closest("[data-folder-hit]");
+      if (hit) {
+        const fid = hit.dataset.folderHit;
+        openedFolderId = openedFolderId === fid ? null : fid;
+        openFolder(fid, false);
+      }
+    });
+
+    $("folderTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-folder]");
+      if (tab) openFolder(tab.dataset.folder, false);
+    });
+
+    $("viewAllBtn").addEventListener("click", () => {
+      openFolder(viewAllMode ? activeFolderId : "__all", true);
+    });
+
+    $("backFoldersBtn").addEventListener("click", () => {
+      $("folders").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderDrawer();
+    });
+
+    /* ---------- Lightbox ---------- */
+    const lb = $("lb");
+    let lbSourceList = [];
+
+    function showLightbox(list, idx) {
+      lbSourceList = list;
+      currentLbIdx = ((idx % list.length) + list.length) % list.length;
+      const item = list[currentLbIdx];
+      const imgEl = $("lbi");
+      const uprightFixed = item.file === "AM_photo_081.jpg" || item.file === "g102.webp";
+      imgEl.onerror = () => {
+        if (!imgEl.dataset.fb) {
+          imgEl.dataset.fb = "1";
+          imgEl.src = webPath(item.file);
+        }
+      };
+      imgEl.dataset.fb = "";
+      imgEl.src = uprightFixed ? webPath(item.file) : encodeURI(`img/${item.file}`);
+      imgEl.alt = item.title;
+      imgEl.className = item.cls || "";
+      $("lbc").textContent = item.title;
+      $("lbCat").textContent = item.folderName;
+      $("lbNum").textContent = `${String(currentLbIdx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+      $("lbJump").dataset.folder = item.folderId;
+      if (!lb.open) {
+        try {
+          lb.showModal();
+        } catch (err) {
+          lb.setAttribute("open", "");
+        }
+      }
+    }
+
+    window.__AM_OPEN_LIGHTBOX__ = (item) => {
+      const idx = SPHERE_ITEMS.findIndex((s) => s.file === item.file);
+      showLightbox(SPHERE_ITEMS, idx >= 0 ? idx : 0);
+    };
+
+    $("photoGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-idx]");
+      if (!btn) return;
+      showLightbox(currentGridList, +btn.dataset.idx);
+    });
+
+    $("lbPrev").addEventListener("click", () => showLightbox(lbSourceList, currentLbIdx - 1));
+    $("lbNext").addEventListener("click", () => showLightbox(lbSourceList, currentLbIdx + 1));
+    $("lbx").addEventListener("click", () => lb.close());
+    $("lbJump").addEventListener("click", () => {
+      const fid = $("lbJump").dataset.folder;
+      lb.close();
+      if (fid) openFolder(fid, true);
+    });
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) lb.close();
+    });
+    addEventListener("keydown", (e) => {
+      if (!lb.open) return;
+      if (e.key === "ArrowLeft") showLightbox(lbSourceList, currentLbIdx - 1);
+      else if (e.key === "ArrowRight") showLightbox(lbSourceList, currentLbIdx + 1);
+    });
+
+    // Handle deep-linked hash (e.g. gallery.html#bath)
+    const initialHash = location.hash.replace("#", "");
+    if (initialHash === "all") {
+      viewAllMode = true;
+    } else if (FOLDERS.some((f) => f.id === initialHash)) {
+      activeFolderId = initialHash;
+    }
+    renderFolders();
+    renderDrawer();
+  </script>
+
+  <!-- React Bits InfiniteMenu WebGL2 Hero Controller (zero external deps + file:// fallback) -->
+  <script>
+    (() => {
+      const root = document.getElementById("infiniteMenu");
+      const canvas = document.getElementById("imCanvas");
+      const fallbackEl = document.getElementById("imFallback");
+      const infoEl = document.getElementById("imInfo");
+      const titleEl = document.getElementById("imTitle");
+      const descEl = document.getElementById("imDesc");
+      const actionBtn = document.getElementById("imAction");
+      const loaderEl = document.getElementById("imLoader");
+      const progCircle = document.getElementById("imProg");
+      const loadTxt = document.getElementById("imLoadTxt");
+      const items = window.__AM_SPHERE_ITEMS__ || [];
+      if (!root || !canvas || !items.length) return;
+
+      function setSphereProgress(done, total) {
+        if (!loaderEl) return;
+        const pct = Math.min(100, Math.round((done / Math.max(1, total)) * 100));
+        if (progCircle) progCircle.style.strokeDashoffset = (138.2 * (1 - pct / 100)).toFixed(1);
+        if (loadTxt) loadTxt.textContent = `Loading 3D · ${pct}%`;
+        if (done >= total) loaderEl.classList.add("done");
+      }
+
+      const s = {
+        count: 140,
+        tileSize: 0.63,
+        roundness: 0.2,
+        zoom: 1.65,
+        pullBack: 1,
+        stretch: 0.6,
+        inertia: 0.6,
+        autoplay: 3,
+        grayscale: true,
+        dim: 0.5,
+        intro: true
+      };
+
+      let activeIdx = 0;
+      let isMoving = true;
+
+      function updateOverlay(idx, moving, layoutMode) {
+        activeIdx = ((idx % items.length) + items.length) % items.length;
+        isMoving = moving;
+        const current = items[activeIdx];
+        if (!current) return;
+        infoEl.dataset.moving = String(moving);
+        if (layoutMode) infoEl.dataset.layout = layoutMode;
+        titleEl.textContent = current.title;
+        descEl.textContent = current.description;
+        root.setAttribute("aria-label", current.title || "Infinite menu");
+        actionBtn.setAttribute("aria-label", `Open ${current.title}`);
+      }
+
+      actionBtn.addEventListener("click", () => {
+        const current = items[activeIdx];
+        if (current && window.__AM_OPEN_LIGHTBOX__) {
+          window.__AM_OPEN_LIGHTBOX__(current);
+        }
+      });
+
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      const isFileProtocol = location.protocol === "file:";
+
+      /* file:// or no-WebGL2 fallback replicating InfiniteMenu's active zoom + grayscale/dim settle */
+      function initCssFallback() {
+        setSphereProgress(1, 1);
+        canvas.style.display = "none";
+        fallbackEl.style.display = "block";
+        fallbackEl.innerHTML = `<div class="im-css-world"></div>`;
+        const world = fallbackEl.firstElementChild;
+        const count = Math.min(36, items.length);
+        const golden = Math.PI * (3 - Math.sqrt(5));
+        const pts = items.slice(0, count).map((item, i) => {
+          const y = 1 - (2 * (i + 0.5)) / count;
+          const ring = Math.sqrt(Math.max(0, 1 - y * y));
+          const th = golden * i;
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = "im-css-tile";
+          el.innerHTML = `<img src="${item.image}" alt="${item.title}" loading="eager" />`;
+          el.addEventListener("click", () => {
+            if (dragMoved > 6) return;
+            if (i === frontIdx && window.__AM_OPEN_LIGHTBOX__) {
+              window.__AM_OPEN_LIGHTBOX__(item);
+            } else {
+              targetIdx = i;
+              speed = 0;
+              idle = 0;
+            }
+          });
+          world.appendChild(el);
+          return { v: [Math.cos(th) * ring, y, Math.sin(th) * ring], el, item, i };
+        });
+
+        let rotY = -0.35;
+        let rotX = 0.12;
+        let velY = s.intro && !reduce ? 0.04 : 0;
+        let velX = 0;
+        let dragging = false;
+        let dragMoved = 0;
+        let lastX = 0;
+        let lastY = 0;
+        let frontIdx = 0;
+        let targetIdx = 0;
+        let speed = 0;
+        let idle = 0;
+        let lastT = performance.now();
+
+        fallbackEl.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          dragMoved = 0;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetIdx = -1;
+          idle = 0;
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          dragMoved += Math.abs(dx) + Math.abs(dy);
+          lastX = e.clientX;
+          lastY = e.clientY;
+          velY = dx * 0.0055;
+          velX = dy * 0.0045;
+          rotY += velY;
+          rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+        });
+        window.addEventListener("pointerup", () => {
+          dragging = false;
+        });
+
+        function step(now) {
+          requestAnimationFrame(step);
+          const dt = Math.min(0.05, (now - lastT) / 1000);
+          lastT = now;
+
+          if (!dragging) {
+            rotY += velY;
+            rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+            velY *= Math.exp(-dt * (6 - 5 * s.inertia));
+            velX *= Math.exp(-dt * (6 - 5 * s.inertia));
+            speed = Math.hypot(velX, velY);
+            if (speed < 0.004 && targetIdx >= 0) {
+              const p = pts[targetIdx].v;
+              const goalY = -Math.atan2(p[0], p[2]);
+              const goalX = Math.asin(Math.max(-1, Math.min(1, p[1])));
+              rotY += Math.atan2(Math.sin(goalY - rotY), Math.cos(goalY - rotY)) * 0.12;
+              rotX += (goalX - rotX) * 0.12;
+            }
+          } else {
+            speed = Math.hypot(velX, velY);
+          }
+
+          const w = root.clientWidth || 1000;
+          const h = root.clientHeight || 600;
+          const tilePx = Math.round(Math.min(w, h) * 0.18);
+          root.style.setProperty("--infinite-menu-tile", `${tilePx}px`);
+          const layoutMode = w / 2 - tilePx < 120 ? "stacked" : "side";
+
+          const cy = Math.cos(rotY), sy = Math.sin(rotY);
+          const cx = Math.cos(rotX), sx = Math.sin(rotX);
+          let bestZ = -2;
+          let bestI = 0;
+
+          const projected = pts.map((p) => {
+            const x1 = p.v[0] * cy + p.v[2] * sy;
+            const z1 = p.v[2] * cy - p.v[0] * sy;
+            const y2 = p.v[1] * cx - z1 * sx;
+            const z2 = z1 * cx + p.v[1] * sx;
+            if (z2 > bestZ) {
+              bestZ = z2;
+              bestI = p.i;
+            }
+            return { ...p, x: x1, y: y2, z: z2 };
+          });
+
+          frontIdx = bestI;
+          const movingNow = dragging || speed > 0.005 || bestZ < 0.96;
+          if (!movingNow && s.autoplay > 0 && !reduce) {
+            idle += dt;
+            if (idle >= s.autoplay) {
+              idle = 0;
+              targetIdx = (frontIdx + 1) % pts.length;
+            }
+          } else if (movingNow) {
+            idle = 0;
+          }
+          updateOverlay(frontIdx, movingNow, layoutMode);
+
+          const R = Math.min(w, h) * (movingNow ? 0.34 : 0.42);
+          for (const p of projected) {
+            const isFront = p.i === frontIdx;
+            const front = Math.max(0, p.z);
+            const sc = (0.55 + front * 0.55) * (isFront && !movingNow ? 1.45 : 1);
+            const op = p.z < 0 ? 0 : Math.min(1, front * 1.4) * (movingNow || isFront ? 1 : 1 - s.dim);
+            p.el.classList.toggle("is-front", isFront);
+            p.el.style.transform = `translate3d(${p.x * R}px, ${-p.y * R}px, ${p.z * R}px) scale(${sc})`;
+            p.el.style.opacity = op;
+            p.el.style.filter = !movingNow && !isFront && s.grayscale ? "grayscale(1)" : "none";
+            p.el.style.zIndex = Math.round(500 + p.z * 100);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      const gl = isFileProtocol
+        ? null
+        : canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: true });
+      if (!gl) {
+        initCssFallback();
+        return;
+      }
+
+      /* ---------- React Bits WebGL2 Instanced Sphere Engine ---------- */
+      const VERTEX = `#version 300 es
+in vec2 aCorner;
+in vec4 aTile;
+uniform vec4 uOrientation;
+uniform mat4 uProjection;
+uniform float uCamera;
+uniform float uRadius;
+uniform float uTileRadius;
+uniform vec4 uSpin;
+uniform float uStretch;
+uniform float uShift;
+out vec2 vUv;
+out float vFront;
+out float vItem;
+
+vec3 rotate(vec4 q, vec3 v) {
+  vec3 t = 2.0 * cross(q.xyz, v);
+  return v + q.w * t + cross(q.xyz, t);
+}
+
+void main() {
+  vec3 center = normalize(rotate(uOrientation, aTile.xyz));
+  vec3 reference = abs(center.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+  vec3 tangent = normalize(cross(reference, center));
+  vec3 bitangent = cross(center, tangent);
+  float front = max(center.z, 0.0);
+  vec3 offset = (tangent * aCorner.x + bitangent * aCorner.y) * uTileRadius * mix(0.5, 1.0, front);
+  vec3 motion = cross(uSpin.xyz, center);
+  float sweep = length(motion);
+  if (sweep > 0.0001) {
+    vec3 direction = motion / sweep;
+    float amount = min(0.9, uSpin.w * uStretch * 0.12) * sweep;
+    offset += direction * dot(offset, direction) * amount;
+  }
+  vec3 world = normalize(center * uRadius + offset) * uRadius * (1.0 + 0.003 * center.z);
+  gl_Position = uProjection * vec4(world.xy, world.z - uCamera, 1.0);
+  gl_Position.y += uShift * gl_Position.w;
+  vUv = aCorner;
+  vFront = center.z;
+  vItem = aTile.w;
+}`;
+
+      const FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D uAtlas;
+uniform float uCells;
+uniform float uInset;
+uniform float uRoundness;
+uniform float uGrayscale;
+uniform float uDim;
+uniform float uReveal;
+uniform vec3 uPlaceholder;
+uniform vec3 uTone;
+in vec2 vUv;
+in float vFront;
+in float vItem;
+out vec4 outColor;
+
+void main() {
+  float corner = clamp(uRoundness, 0.0, 1.0);
+  vec2 q = abs(vUv) - (1.0 - corner);
+  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner;
+  float aa = max(fwidth(d), 0.0001);
+  float mask = 1.0 - smoothstep(-aa, aa, d);
+  float alpha = mask * smoothstep(0.02, 0.4, vFront) * uReveal;
+  if (alpha < 0.002) discard;
+  vec2 cell = vec2(mod(vItem, uCells), floor(vItem / uCells));
+  vec2 local = vec2(vUv.x, -vUv.y) * 0.5 + 0.5;
+  vec4 sampled = texture(uAtlas, (cell + uInset + local * (1.0 - 2.0 * uInset)) / uCells);
+  vec3 color = mix(uPlaceholder, sampled.rgb, sampled.a);
+  float focus = smoothstep(0.93, 0.997, vFront);
+  float gray = dot(color, vec3(0.2126, 0.7152, 0.0722));
+  color = mix(color, vec3(gray), uGrayscale * (1.0 - focus));
+  color = mix(color, uTone, uDim * (1.0 - focus));
+  outColor = vec4(color * alpha, alpha);
+}`;
+
+      const GRID = 12;
+      const RADIUS = 2;
+      const FOV = (30 * Math.PI) / 180;
+      const FRONT = [0, 0, 1];
+
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+      const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const normalize = (v) => {
+        const len = Math.hypot(v[0], v[1], v[2]) || 1;
+        return [v[0] / len, v[1] / len, v[2] / len];
+      };
+      const quatMultiply = (a, b) => [
+        a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+        a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+        a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+        a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]
+      ];
+      const quatAxisAngle = (axis, angle) => {
+        const half = Math.sin(angle / 2);
+        return [axis[0] * half, axis[1] * half, axis[2] * half, Math.cos(angle / 2)];
+      };
+      const quatNormalize = (q) => {
+        const len = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+        return [q[0] / len, q[1] / len, q[2] / len, q[3] / len];
+      };
+      const rotate = (q, v) => {
+        const t = cross(q, v).map((val) => val * 2);
+        const u = cross(q, t);
+        return [v[0] + q[3] * t[0] + u[0], v[1] + q[3] * t[1] + u[1], v[2] + q[3] * t[2] + u[2]];
+      };
+      const sphere = (count) => {
+        const golden = Math.PI * (3 - Math.sqrt(5));
+        return Array.from({ length: count }, (_, i) => {
+          const y = 1 - (2 * (i + 0.5)) / count;
+          const ring = Math.sqrt(1 - y * y);
+          return [Math.cos(golden * i) * ring, y, Math.sin(golden * i) * ring];
+        });
+      };
+      const compile = (type, source) => {
+        const sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, source);
+        gl.compileShader(sh);
+        if (gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return sh;
+        gl.deleteShader(sh);
+        return null;
+      };
+
+      const vertex = compile(gl.VERTEX_SHADER, VERTEX);
+      const fragment = compile(gl.FRAGMENT_SHADER, FRAGMENT);
+      const program = gl.createProgram();
+      if (!vertex || !fragment || !program) {
+        initCssFallback();
+        return;
+      }
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        initCssFallback();
+        return;
+      }
+      gl.useProgram(program);
+
+      const uniforms = {};
+      for (const name of [
+        "uOrientation", "uProjection", "uCamera", "uRadius", "uTileRadius",
+        "uSpin", "uStretch", "uShift", "uAtlas", "uCells", "uInset",
+        "uRoundness", "uGrayscale", "uDim", "uReveal", "uPlaceholder", "uTone"
+      ]) {
+        uniforms[name] = gl.getUniformLocation(program, name);
+      }
+
+      const corners = [];
+      const indices = [];
+      for (let y = 0; y <= GRID; y++) {
+        for (let x = 0; x <= GRID; x++) corners.push((x / GRID) * 2 - 1, (y / GRID) * 2 - 1);
+      }
+      for (let y = 0; y < GRID; y++) {
+        for (let x = 0; x < GRID; x++) {
+          const i = y * (GRID + 1) + x;
+          indices.push(i, i + 1, i + GRID + 1, i + 1, i + GRID + 2, i + GRID + 1);
+        }
+      }
+
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const cornerBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, cornerBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(corners), gl.STATIC_DRAW);
+      const cornerLoc = gl.getAttribLocation(program, "aCorner");
+      gl.enableVertexAttribArray(cornerLoc);
+      gl.vertexAttribPointer(cornerLoc, 2, gl.FLOAT, false, 0, 0);
+      const indexBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+      const tileBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, tileBuffer);
+      const tileLoc = gl.getAttribLocation(program, "aTile");
+      gl.enableVertexAttribArray(tileLoc);
+      gl.vertexAttribPointer(tileLoc, 4, gl.FLOAT, false, 0, 0);
+      gl.vertexAttribDivisor(tileLoc, 1);
+      gl.bindVertexArray(null);
+
+      const atlasTexture = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+      gl.uniform1i(uniforms.uAtlas, 0);
+
+      const atlas = { canvas: document.createElement("canvas"), cells: 1, cell: 512, request: 0, dirty: false };
+      const drag = { active: false, id: -1, x: 0, y: 0, dx: 0, dy: 0, moved: 0, start: 0 };
+      const state = {
+        width: 1,
+        height: 1,
+        tiles: [],
+        assign: [],
+        count: 0,
+        orientation: quatNormalize([0.08, -0.3, 0, 1]),
+        axis: [0, 1, 0],
+        speed: s.intro && !reduce ? 3.2 : 0,
+        camera: 0,
+        target: -1,
+        front: 0,
+        shown: -1,
+        moving: true,
+        reveal: 0,
+        hovered: false,
+        focused: false,
+        idle: 0,
+        settle: 0,
+        tilePx: 0,
+        layout: "side",
+        shift: 0,
+        started: false
+      };
+
+      let raf = 0;
+      let timer = 0;
+      let last = 0;
+      let visible = true;
+      let alive = true;
+
+      const buildLayout = () => {
+        if (s.count === state.count) return;
+        state.count = s.count;
+        state.tiles = sphere(s.count);
+        const total = Math.max(1, items.length);
+        const usage = new Array(total).fill(0);
+        state.assign = state.tiles.map(() => -1);
+        state.tiles.forEach((tile, i) => {
+          const near = state.tiles
+            .map((other, j) => [j === i ? -2 : dot(tile, other), j])
+            .sort((a, b) => b[0] - a[0])
+            .slice(0, 6)
+            .map(([, j]) => state.assign[j]);
+          let pickIdx = -1;
+          for (let k = 0; k < total; k++) {
+            const candidate = (i + k) % total;
+            if (near.includes(candidate)) continue;
+            if (pickIdx < 0 || usage[candidate] < usage[pickIdx]) pickIdx = candidate;
+          }
+          if (pickIdx < 0) pickIdx = i % total;
+          state.assign[i] = pickIdx;
+          usage[pickIdx] += 1;
+        });
+        const data = new Float32Array(s.count * 4);
+        state.tiles.forEach((tile, i) => data.set([tile[0], tile[1], tile[2], state.assign[i]], i * 4));
+        gl.bindBuffer(gl.ARRAY_BUFFER, tileBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        let first = -1;
+        let firstZ = -2;
+        state.tiles.forEach((tile, i) => {
+          const z = rotate(state.orientation, tile)[2];
+          if (state.assign[i] === 0 && z > firstZ) {
+            firstZ = z;
+            first = i;
+          }
+        });
+        state.target = first;
+      };
+
+      const uploadAtlas = () => {
+        atlas.dirty = false;
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas.canvas);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      };
+
+      const loadItems = () => {
+        const request = ++atlas.request;
+        const total = Math.max(1, items.length);
+        atlas.cells = Math.ceil(Math.sqrt(total));
+        atlas.cell = clamp(Math.floor(4096 / atlas.cells), 64, 512);
+        atlas.canvas.width = atlas.cells * atlas.cell;
+        atlas.canvas.height = atlas.cells * atlas.cell;
+        const ctx = atlas.canvas.getContext("2d");
+        ctx?.clearRect(0, 0, atlas.canvas.width, atlas.canvas.height);
+        uploadAtlas();
+        state.count = 0;
+        buildLayout();
+        let pending = items.length;
+        let finished = 0;
+        setSphereProgress(0, items.length);
+        if (!pending) state.started = true;
+        items.forEach((item, index) => {
+          const image = new Image();
+          image.decoding = "async";
+          const done = () => {
+            pending -= 1;
+            finished += 1;
+            setSphereProgress(finished, items.length);
+            if (pending <= 0) state.started = true;
+            wake();
+          };
+          image.onload = () => {
+            if (!alive || request !== atlas.request || !ctx) return;
+            const size = atlas.cell;
+            const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+            const width = image.naturalWidth * scale;
+            const height = image.naturalHeight * scale;
+            const x = (index % atlas.cells) * size;
+            const y = Math.floor(index / atlas.cells) * size;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, size, size);
+            ctx.clip();
+            ctx.drawImage(image, x + (size - width) / 2, y + (size - height) / 2, width, height);
+            ctx.restore();
+            atlas.dirty = true;
+            done();
+          };
+          image.onerror = () => {
+            if (!alive || request !== atlas.request) return;
+            done();
+          };
+          image.src = item.image;
+        });
+      };
+
+      const tileRadius = () => 0.5 * RADIUS * Math.sqrt((4 * Math.PI) / Math.max(1, state.count)) * s.tileSize;
+
+      const restDistance = () => {
+        const aspect = state.width / state.height;
+        const span = Math.tan(FOV / 2) * Math.min(1, aspect);
+        return RADIUS + tileRadius() / (0.46 * s.zoom * span);
+      };
+
+      const measure = () => {
+        const rest = restDistance();
+        const radius = (tileRadius() / ((rest - RADIUS) * Math.tan(FOV / 2))) * (state.height / 2);
+        const rounded = Math.round(radius);
+        if (rounded !== state.tilePx) {
+          state.tilePx = rounded;
+          root.style.setProperty("--infinite-menu-tile", `${rounded}px`);
+        }
+        const mode = state.width / 2 - radius < 120 ? "stacked" : "side";
+        if (mode !== state.layout) {
+          state.layout = mode;
+          infoEl.dataset.layout = mode;
+        }
+      };
+
+      const nearest = () => {
+        let best = 0;
+        let bestZ = -2;
+        for (let i = 0; i < state.tiles.length; i++) {
+          const z = rotate(state.orientation, state.tiles[i])[2];
+          if (z > bestZ) {
+            bestZ = z;
+            best = i;
+          }
+        }
+        return best;
+      };
+
+      const neighbor = (from, direction) => {
+        const origin = rotate(state.orientation, state.tiles[from]);
+        let best = -1;
+        let bestScore = Infinity;
+        for (let i = 0; i < state.tiles.length; i++) {
+          if (i === from) continue;
+          const c = rotate(state.orientation, state.tiles[i]);
+          if (c[2] < 0) continue;
+          const dx = c[0] - origin[0];
+          const dy = c[1] - origin[1];
+          const len = Math.hypot(dx, dy);
+          if (len < 0.0001) continue;
+          const align = (dx * direction[0] + dy * direction[1]) / len;
+          if (align < 0.55) continue;
+          const score = len * (2.2 - align);
+          if (score < bestScore) {
+            bestScore = score;
+            best = i;
+          }
+        }
+        return best;
+      };
+
+      const goTo = (index) => {
+        if (index < 0) return;
+        state.target = index;
+        state.speed = 0;
+        state.idle = 0;
+        wake();
+      };
+
+      const pick = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        const aspect = rect.width / rect.height;
+        const span = Math.tan(FOV / 2);
+        const x = (((clientX - rect.left) / rect.width) * 2 - 1) * aspect;
+        const y = 1 - ((clientY - rect.top) / rect.height) * 2 - state.shift;
+        const radius = tileRadius();
+        let best = -1;
+        let bestDist = Infinity;
+        for (let i = 0; i < state.tiles.length; i++) {
+          const c = rotate(state.orientation, state.tiles[i]);
+          if (c[2] < 0.2) continue;
+          const depth = state.camera - c[2] * RADIUS;
+          const sx = (c[0] * RADIUS) / (depth * span);
+          const sy = (c[1] * RADIUS) / (depth * span);
+          const reach = (radius * (0.5 + 0.5 * c[2])) / (depth * span);
+          const dist = Math.hypot(sx - x, sy - y);
+          if (dist < reach && dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        }
+        return best;
+      };
+
+      const activate = (index) => {
+        const itemIndex = (state.assign[index] ?? 0) % items.length;
+        const item = items[itemIndex];
+        if (item && window.__AM_OPEN_LIGHTBOX__) {
+          window.__AM_OPEN_LIGHTBOX__(item);
+        }
+      };
+
+      const report = () => {
+        const index = (state.assign[state.front] ?? 0) % items.length;
+        if (!state.moving && index !== state.shown) {
+          state.shown = index;
+          updateOverlay(index, false, state.layout);
+        }
+      };
+
+      const render = () => {
+        const aspect = state.width / state.height;
+        const f = 1 / Math.tan(FOV / 2);
+        const near = 0.05;
+        const far = 50;
+        const projection = new Float32Array([
+          f / aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far + near) / (near - far), -1,
+          0, 0, (2 * far * near) / (near - far), 0
+        ]);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.useProgram(program);
+        const [qx, qy, qz, qw] = state.orientation;
+        gl.uniform4f(uniforms.uOrientation, qx, qy, qz, qw);
+        gl.uniformMatrix4fv(uniforms.uProjection, false, projection);
+        gl.uniform1f(uniforms.uCamera, state.camera);
+        gl.uniform1f(uniforms.uRadius, RADIUS);
+        gl.uniform1f(uniforms.uTileRadius, tileRadius());
+        gl.uniform4f(uniforms.uSpin, state.axis[0], state.axis[1], state.axis[2], reduce ? 0 : state.speed);
+        gl.uniform1f(uniforms.uStretch, s.stretch);
+        gl.uniform1f(uniforms.uShift, state.shift);
+        gl.uniform1f(uniforms.uCells, atlas.cells);
+        gl.uniform1f(uniforms.uInset, 2 / atlas.cell);
+        gl.uniform1f(uniforms.uRoundness, s.roundness);
+        gl.uniform1f(uniforms.uGrayscale, s.grayscale ? 1 : 0);
+        gl.uniform1f(uniforms.uDim, s.dim * (0.45 + 0.55 * state.settle));
+        gl.uniform1f(uniforms.uReveal, state.reveal);
+        gl.uniform3f(uniforms.uPlaceholder, 0.07, 0.07, 0.08);
+        gl.uniform3f(uniforms.uTone, 0.02, 0.02, 0.028);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
+        gl.bindVertexArray(vao);
+        gl.drawElementsInstanced(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0, state.tiles.length);
+        gl.bindVertexArray(null);
+      };
+
+      const wake = () => {
+        clearTimeout(timer);
+        if (raf || !alive || !visible) return;
+        raf = requestAnimationFrame(frame);
+      };
+
+      const frame = (now) => {
+        raf = 0;
+        if (!alive || !visible) return;
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+        last = now;
+        buildLayout();
+        if (atlas.dirty) uploadAtlas();
+        if (state.started) state.reveal = Math.min(1, state.reveal + dt / (reduce ? 0.01 : 0.7));
+        const minSide = Math.min(state.width, state.height);
+
+        if (drag.active) {
+          if (drag.dx || drag.dy) {
+            const len = Math.hypot(drag.dx, drag.dy);
+            const angle = (len / minSide) * 2.6;
+            const axis = normalize([drag.dy, drag.dx, 0]);
+            state.orientation = quatNormalize(quatMultiply(quatAxisAngle(axis, angle), state.orientation));
+            const blend = 1 - Math.exp(-dt * 30);
+            state.axis = normalize(state.axis.map((val, i) => val + (axis[i] - val) * blend));
+            state.speed += (angle / dt - state.speed) * blend;
+            drag.dx = 0;
+            drag.dy = 0;
+          } else {
+            state.speed *= Math.exp(-dt * 14);
+          }
+        } else {
+          if (state.speed > 0.0005) {
+            state.orientation = quatNormalize(
+              quatMultiply(quatAxisAngle(state.axis, state.speed * dt), state.orientation)
+            );
+            state.speed *= Math.exp(-dt * (6 - 5 * s.inertia));
+          } else {
+            state.speed = 0;
+          }
+          const goal = state.target >= 0 ? state.target : nearest();
+          const current = rotate(state.orientation, state.tiles[goal]);
+          const angle = Math.acos(clamp(dot(current, FRONT), -1, 1));
+          const pull = clamp(1 - state.speed / 1.4, 0, 1);
+          if (angle > 0.0002 && pull > 0) {
+            const axis = cross(current, FRONT);
+            const step = angle * (1 - Math.exp(-dt * (state.target >= 0 ? 6 : 8))) * pull;
+            if (Math.hypot(axis[0], axis[1], axis[2]) > 1e-6) {
+              state.orientation = quatNormalize(quatMultiply(quatAxisAngle(normalize(axis), step), state.orientation));
+            }
+          } else if (state.target >= 0 && state.speed === 0) {
+            state.target = -1;
+          }
+          state.front = goal;
+        }
+
+        const settledAngle = Math.acos(clamp(rotate(state.orientation, state.tiles[state.front])[2], -1, 1));
+        const moving = drag.active || state.speed > 0.08 || settledAngle > 0.01;
+        if (moving !== state.moving) {
+          state.moving = moving;
+          infoEl.dataset.moving = String(moving);
+        }
+        state.settle += ((moving ? 0 : 1) - state.settle) * (1 - Math.exp(-dt * (moving ? 10 : 3)));
+        if (!moving) report();
+
+        const rest = restDistance();
+        const pullAmount = clamp(drag.active ? 1 : state.speed / 2.2, 0, 1);
+        const target = rest + s.pullBack * pullAmount * RADIUS * 1.25 + (1 - state.reveal) * RADIUS * 1.5;
+        if (!state.camera) state.camera = target + RADIUS;
+        state.camera += (target - state.camera) * (1 - Math.exp(-dt * 4.5));
+
+        if (s.autoplay > 0 && !moving && !state.hovered && !state.focused && !reduce) {
+          state.idle += dt;
+          if (state.idle >= s.autoplay) {
+            state.idle = 0;
+            goTo(neighbor(state.front, [1, 0]));
+          }
+        } else {
+          state.idle = 0;
+        }
+
+        measure();
+        const shiftTarget = state.layout === "stacked" ? Math.min(0.3, 72 / state.height) : 0;
+        state.shift += (shiftTarget - state.shift) * (1 - Math.exp(-dt * 6));
+        render();
+
+        const busy =
+          moving ||
+          Math.abs(target - state.camera) > 0.001 ||
+          Math.abs(shiftTarget - state.shift) > 0.0005 ||
+          Math.abs((moving ? 0 : 1) - state.settle) > 0.002 ||
+          state.reveal < 1 ||
+          atlas.dirty ||
+          !state.started;
+        if (busy) raf = requestAnimationFrame(frame);
+        else {
+          last = 0;
+          if (s.autoplay > 0 && !state.hovered && !state.focused && !reduce) {
+            clearTimeout(timer);
+            timer = window.setTimeout(wake, Math.max(16, (s.autoplay - state.idle) * 1000));
+          }
+        }
+      };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        canvas.setPointerCapture?.(e.pointerId);
+        drag.active = true;
+        drag.id = e.pointerId;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        drag.dx = 0;
+        drag.dy = 0;
+        drag.moved = 0;
+        drag.start = performance.now();
+        state.target = -1;
+        wake();
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drag.active || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        drag.dx += dx;
+        drag.dy += dy;
+        drag.moved += Math.hypot(dx, dy);
+        wake();
+      });
+
+      const endDrag = (e) => {
+        if (!drag.active || e.pointerId !== drag.id) return;
+        drag.active = false;
+        canvas.releasePointerCapture?.(e.pointerId);
+        if (drag.moved < 6 && performance.now() - drag.start < 450) {
+          const index = pick(e.clientX, e.clientY);
+          if (index >= 0 && index === state.front) activate(index);
+          else if (index >= 0) goTo(index);
+        }
+        wake();
+      };
+
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      root.addEventListener("keydown", (e) => {
+        const dirs = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+        if (dirs[e.key]) {
+          e.preventDefault();
+          goTo(neighbor(state.target >= 0 ? state.target : state.front, dirs[e.key]));
+        } else if (e.key === "Enter" && e.target === root) {
+          e.preventDefault();
+          activate(state.front);
+        }
+      });
+      root.addEventListener("pointerenter", () => { state.hovered = true; });
+      root.addEventListener("pointerleave", () => { state.hovered = false; wake(); });
+      root.addEventListener("focusin", () => { state.focused = true; });
+      root.addEventListener("focusout", (e) => {
+        if (root.contains(e.relatedTarget)) return;
+        state.focused = false;
+        wake();
+      });
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        state.width = Math.max(1, root.clientWidth);
+        state.height = Math.max(1, root.clientHeight);
+        canvas.width = Math.round(state.width * dpr);
+        canvas.height = Math.round(state.height * dpr);
+        render();
+        wake();
+      };
+
+      new ResizeObserver(resize).observe(root);
+      new IntersectionObserver((entries) => {
+        visible = entries.some((en) => en.isIntersecting);
+        if (visible) {
+          last = 0;
+          wake();
+        }
+      }).observe(root);
+
+      updateOverlay(0, true, "side");
+      loadItems();
+      resize();
+    })();
+  </script>
+</body>
+
+</html>
