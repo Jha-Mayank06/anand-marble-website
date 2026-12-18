@@ -1855,7 +1855,7 @@
 
       /* ---------- film ---------- */
       const FILES = 305,
-        STEP = mobile ? 3 : 1,
+        STEP = mobile && (navigator.deviceMemory || 4) < 6 ? 2 : 1,
         N = Math.ceil(FILES / STEP),
         cv = $("cv"),
         ctx = cv.getContext("2d"),
@@ -1895,8 +1895,8 @@
           sh = H / sc,
           gen = mk.gen;
         createImageBitmap(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, {
-          resizeWidth: W,
-          resizeHeight: H,
+          resizeWidth: Math.round(Math.min(W, sw)),
+          resizeHeight: Math.round(Math.min(H, sh)),
           resizeQuality: "medium",
         })
           .then((b) => {
