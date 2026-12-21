@@ -1018,10 +1018,8 @@
     }
 
     .pin {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      height: 100svh;
+      position: relative;
+      padding: 90px 0;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -1038,13 +1036,46 @@
       gap: 22px;
       padding-left: max(clamp(16px, 4vw, 40px),
           calc((100vw - 1240px) / 2 + 40px));
-      will-change: transform;
+      padding-right: clamp(16px, 4vw, 40px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .track::-webkit-scrollbar {
+      display: none;
     }
 
     .slide {
       flex: none;
       width: clamp(260px, 36vw, 520px);
       margin: 0;
+      scroll-snap-align: start;
+      scroll-margin-left: max(clamp(16px, 4vw, 40px),
+          calc((100vw - 1240px) / 2 + 40px));
+    }
+
+    .tnav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tnav button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .tnav button:hover {
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .slide:nth-child(even) {
@@ -1065,7 +1096,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.15);
     }
 
     .slide figcaption {
@@ -1115,7 +1145,11 @@
           <p class="kick">Inside the showroom</p>
           <h2>Take the long way round</h2>
         </div>
-        <p class="count" id="count">01 / 09</p>
+        <div class="tnav">
+          <p class="count" id="count">01 / 09</p>
+          <button id="tprev" aria-label="Previous photo">‹</button>
+          <button id="tnext" aria-label="Next photo">›</button>
+        </div>
       </div>
       <div class="track" id="track"></div>
     </div>
@@ -1989,26 +2023,19 @@
           `<figure class="slide"><div><img src="img/${k}.webp" alt="${t}" loading="lazy"></div><figcaption><b>${t}</b>${d}</figcaption></figure>`,
       ).join("");
       const slides = [...track.querySelectorAll("img")];
-      function sizeTour() {
-        if (reduce) return;
-        tourEl.style.height =
-          track.scrollWidth - innerWidth + innerHeight * 1.4 + "px";
-      }
-      function tour() {
-        if (reduce) return;
-        const r = tourEl.getBoundingClientRect(),
-          span = tourEl.offsetHeight - innerHeight;
-        const p = Math.min(1, Math.max(0, -r.top / span)),
-          x = -(track.scrollWidth - innerWidth + 80) * p;
-        track.style.transform = `translate3d(${x}px,0,0)`;
-        slides.forEach((im, i) => {
-          const b = im.getBoundingClientRect(),
-            c = (b.left + b.width / 2) / innerWidth - 0.5;
-          im.style.transform = `scale(1.15) translateX(${c * -40}px)`;
-        });
+      /* simple swipe slider: no scroll-driven movement */
+      function sizeTour() {}
+      function tour() {}
+      const figs = [...track.children];
+      const step = () => figs[1].offsetLeft - figs[0].offsetLeft;
+      function tourCount() {
+        const i = Math.min(TOUR.length - 1, Math.round(track.scrollLeft / step()));
         $("count").textContent =
-          `${String(Math.min(TOUR.length, 1 + Math.round(p * (TOUR.length - 1)))).padStart(2, "0")} / ${String(TOUR.length).padStart(2, "0")}`;
+          `${String(i + 1).padStart(2, "0")} / ${String(TOUR.length).padStart(2, "0")}`;
       }
+      track.addEventListener("scroll", tourCount, { passive: true });
+      $("tprev").onclick = () => track.scrollBy({ left: -step() });
+      $("tnext").onclick = () => track.scrollBy({ left: step() });
 
       /* ---------- parallax ---------- */
       const pars = [...document.querySelectorAll("[data-par]")];
