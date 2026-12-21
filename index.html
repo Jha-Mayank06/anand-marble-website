@@ -319,6 +319,42 @@
       background: #07090d url(frames/f000.webp) center/cover;
     }
 
+    /* main showroom front, fades into the walk-in film on scroll */
+    .front {
+      position: absolute;
+      inset: 0;
+      background: #07090d;
+      pointer-events: none;
+    }
+
+    .front img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .front-bg {
+      object-fit: cover;
+      filter: blur(28px) brightness(0.55);
+      transform: scale(1.12);
+    }
+
+    .front-img {
+      object-fit: contain;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .front-bg {
+        display: none;
+      }
+
+      .front-img {
+        object-fit: cover;
+        object-position: 50% 40%;
+      }
+    }
+
     .stage canvas {
       position: absolute;
       inset: 0;
@@ -599,6 +635,10 @@
   <section id="film" aria-label="Showroom walkthrough film">
     <div class="stage" id="top">
       <canvas id="cv"></canvas>
+      <div class="front" id="front" aria-hidden="true">
+        <img class="front-bg" src="img/showroom-front.webp" alt="" />
+        <img class="front-img" src="img/showroom-front.webp" alt="" fetchpriority="high" />
+      </div>
       <div class="shade"></div>
       <div class="ch hero on" data-a="0" data-b=".075">
         <p class="hi">आनंद मार्बल</p>
@@ -1989,6 +2029,11 @@
       }
       function tick() {
         const p = filmProgress();
+        const fo = Math.max(0, 1 - p / 0.06);
+        if (fo !== tick.fo) {
+          tick.fo = fo;
+          $("front").style.opacity = fo;
+        }
         target = p * (N - 1);
         cur += (target - cur) * (reduce ? 1 : 0.14);
         if (Math.abs(target - cur) < 0.05) cur = target;
